@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تحدي أساسيات الأمن السيبراني</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .quiz-container {
+            background-color: #262626;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            width: 550px;
+            text-align: center;
+            border-top: 5px solid #00ff41;
+        }
+        h2 { color: #00ff41; margin-bottom: 20px; }
+        .question-box { font-size: 1.2em; margin-bottom: 20px; line-height: 1.6; }
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            text-align: center;
+            direction: ltr; /* الكتابة بالإنجليزية من اليسار */
+        }
+        button {
+            background-color: #00ff41;
+            color: black;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #00cc33; }
+        .feedback { margin-top: 15px; font-weight: bold; height: 20px; }
+        .progress { font-size: 0.9em; color: #888; margin-top: 10px; }
+        .note { font-size: 0.8em; color: #aaa; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="quiz">
+    <h2>💻 تحدي المصطلحات السيبرانية</h2>
+    <div class="progress">المرحلة <span id="step-num">1</span> من 5</div>
+    
+    <div class="question-box" id="question">
+        جاري تحميل السؤال الأول...
+    </div>
+
+    <input type="text" id="answer-input" placeholder="Type your answer in English...">
+    <p class="note">(ملاحظة: الإجابة يجب أن تكون باللغة الإنجليزية)</p>
+    
+    <button onclick="checkAnswer()">تأكيد الإجابة</button>
+    
+    <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+    // قائمة الأسئلة (عربي) والإجابات (إنجليزي)
+    const quizData = [
+        {
+            q: "ما هو المصطلح الإنجليزي لعملية 'الاحتيال الإلكتروني' عبر الروابط المزيفة؟",
+            a: "phishing",
+            hint: "Starts with 'P' and sounds like fishing"
+        },
+        {
+            q: "ما هو اسم الفيروس الذي يشفّر ملفاتك ويطلب 'فدية' مالية؟",
+            a: "ransomware",
+            hint: "Ransom + Ware"
+        },
+        {
+            q: "ماذا نسمي 'جدار الحماية' الذي يراقب حركة مرور الشبكة؟",
+            a: "firewall",
+            hint: "Fire + Wall"
+        },
+        {
+            q: "عملية تحويل البيانات إلى رموز سرية (التشفير)، ماذا تسمى؟",
+            a: "encryption",
+            hint: "Starts with 'E'"
+        },
+        {
+            q: "برامج خبيثة تهدف لتدمير أو سرقة البيانات، ما هو مصطلحها العام؟",
+            a: "malware",
+            hint: "Malicious + Software"
+        }
+    ];
+
+    let currentStep = 0;
+
+    function loadQuestion() {
+        const qElement = document.getElementById('question');
+        const feedback = document.getElementById('feedback');
+        const input = document.getElementById('answer-input');
+        
+        if (currentStep < quizData.length) {
+            qElement.textContent = quizData[currentStep].q;
+            document.getElementById('step-num').textContent = currentStep + 1;
+            input.value = "";
+            feedback.textContent = "";
+        } else {
+            showWin();
+        }
+    }
+
+    function checkAnswer() {
+        const userAnswer = document.getElementById('answer-input').value.toLowerCase().trim();
+        const feedback = document.getElementById('feedback');
+
+        if (userAnswer === quizData[currentStep].a) {
+            feedback.style.color = "#00ff41";
+            feedback.textContent = "✅ Correct Answer!";
+            currentStep++;
+            setTimeout(loadQuestion, 1200);
+        } else {
+            feedback.style.color = "#ff4d4d";
+            feedback.textContent = "❌ Wrong! Hint: " + quizData[currentStep].hint;
+        }
+    }
+
+    function showWin() {
+        document.getElementById('quiz').innerHTML = `
+            <h2 style="color: #00ff41;">🎉 Excellent Work!</h2>
+            <p style="font-size: 1.2em;">لقد تعلمت أهم المصطلحات الأساسية في الأمن السيبراني.</p>
+            <button onclick="location.reload()">إعادة التحدي</button>
+        `;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
